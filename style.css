@@ -1,0 +1,412 @@
+/* Police Hylian Serif (.otf) embarquée */
+@font-face {
+  font-family: 'Hylian Serif';
+  src: url('./fonts/HylianSerif.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg-dark: #0c1218;
+  --panel-bg: rgba(18, 28, 38, 0.88);
+  --sheikah-blue: #38bdf8;
+  --sheikah-glow: rgba(56, 189, 248, 0.35);
+  --gold: #d4af37;
+  --gold-light: #f6e08a;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border: rgba(212, 175, 55, 0.35);
+  --daruk: #e05a47;
+  --mipha: #38bdf8;
+  --revali: #34d399;
+  --urbosa: #facc15;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: radial-gradient(circle at top, #1b2836 0%, #0c1218 70%);
+  color: var(--text-main);
+  min-height: 100vh;
+  padding-bottom: 40px;
+}
+
+.botw-title {
+  font-family: 'Hylian Serif', Georgia, serif;
+  letter-spacing: 1px;
+  color: var(--gold-light);
+}
+
+/* Header */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  background: rgba(12, 18, 24, 0.92);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(8px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.brand h1 {
+  font-size: 1.25rem;
+}
+
+.subtitle {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.master-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--gold-light);
+  cursor: pointer;
+}
+
+/* Layout */
+.container {
+  max-width: 980px;
+  margin: 20px auto;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+}
+
+.section-title {
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.badge {
+  background: rgba(56, 189, 248, 0.15);
+  color: var(--sheikah-blue);
+  border: 1px solid var(--sheikah-blue);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+}
+
+/* Triforce Section */
+.triforce-panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.triforce-info {
+  flex: 1;
+}
+
+.triforce-info p {
+  font-size: 0.92rem;
+  margin-bottom: 8px;
+  color: var(--text-muted);
+}
+
+.progress-bar {
+  width: 100%;
+  height: 12px;
+  background: #0a0f14;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  transition: width 0.4s ease;
+}
+
+.triforce-visual img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.3));
+}
+
+/* Tasks Grid */
+.tasks-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.task-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(12, 18, 24, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 14px;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.task-card.done {
+  border-color: var(--gold);
+  opacity: 0.75;
+}
+
+.task-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 2px solid var(--border);
+}
+
+.task-body {
+  flex: 1;
+}
+
+.task-champion {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  font-weight: 700;
+}
+
+.task-name {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 2px 0;
+}
+
+.task-target {
+  font-size: 0.88rem;
+  color: var(--gold-light);
+}
+
+/* Inventory */
+.inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.inv-card {
+  background: rgba(12, 18, 24, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.inv-card.highlight {
+  border-color: var(--sheikah-blue);
+  box-shadow: 0 0 12px var(--sheikah-glow);
+}
+
+.inv-card img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.inv-count {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--gold-light);
+}
+
+.inv-card small {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Exchange Buttons */
+.exchange-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-exchange {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid var(--sheikah-blue);
+  color: var(--text-main);
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-exchange img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.btn-exchange:hover:not(:disabled) {
+  background: rgba(56, 189, 248, 0.25);
+  box-shadow: 0 0 14px var(--sheikah-glow);
+}
+
+.btn-exchange:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  border-color: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* Buttons */
+.btn-sheikah {
+  background: linear-gradient(135deg, #0284c7, #38bdf8);
+  color: #061018;
+  border: none;
+  padding: 9px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.2s;
+}
+
+.btn-sheikah:hover:not(:disabled) {
+  box-shadow: 0 0 12px var(--sheikah-glow);
+  transform: translateY(-1px);
+}
+
+.btn-sheikah.small {
+  padding: 6px 12px;
+  font-size: 0.82rem;
+}
+
+.btn-sheikah.secondary {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+}
+
+.btn-sheikah.danger {
+  background: #dc2626;
+  color: white;
+}
+
+.btn-sheikah.ghost {
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.btn-sheikah:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+}
+
+.modal.hidden, .hidden {
+  display: none !important;
+}
+
+.modal-content {
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.input-field {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #0c1218;
+  color: white;
+}
+
+.modal-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 680px) {
+  .tasks-grid {
+    grid-template-columns: 1fr;
+  }
+  .inventory-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .triforce-panel {
+    flex-direction: column;
+    text-align: center;
+  }
+  .topbar {
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .top-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

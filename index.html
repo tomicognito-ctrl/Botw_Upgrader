@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0d131a" />
+  <title>BOTW Upgrader — Quête Quotidienne</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-overlay"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <img src="images/Hyrule_Icon.png" alt="Hyrule" class="brand-icon" onerror="this.style.display='none'" />
+      <div>
+        <h1 class="botw-title">BOTW UPGRADER</h1>
+        <p class="subtitle">Niveau <span id="player-level">1</span> · <span id="total-orbs">0</span> / 1095 Orbes</p>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <label class="master-toggle" title="Multiplie la difficulté par 1.5">
+        <input type="checkbox" id="master-mode" />
+        <span>Mode Maître</span>
+      </label>
+      <button id="auth-btn" class="btn-sheikah small">Connexion</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Bandeau Triforce -->
+    <section class="panel triforce-panel">
+      <div class="triforce-info">
+        <h2 class="botw-title section-title">Objectif 3 Ans : La Triforce</h2>
+        <p id="year-label">Année 1 : Fragment de la Force</p>
+        <div class="progress-bar">
+          <div id="triforce-progress" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <small id="progress-text">0 / 365 jours pour le prochain fragment</small>
+      </div>
+      <div class="triforce-visual">
+        <img id="triforce-img" src="images/Triforce_Empty.png" alt="Triforce" />
+      </div>
+    </section>
+
+    <!-- Entraînements du Jour (4 Prodiges) -->
+    <section class="panel">
+      <div class="section-header">
+        <h2 class="botw-title section-title">Épreuves du Jour</h2>
+        <span id="today-date" class="badge"></span>
+      </div>
+      <div id="tasks-grid" class="tasks-grid">
+        <!-- Généré en JS -->
+      </div>
+    </section>
+
+    <!-- Inventaire & Échanges -->
+    <section class="panel">
+      <h2 class="botw-title section-title">Autel d'Échange & Inventaire</h2>
+
+      <div class="inventory-grid">
+        <div class="inv-card">
+          <img src="images/Daruk_Orb.png" alt="Orbe Daruk" />
+          <span class="inv-count" id="cnt-darukOrb">0</span>
+          <small>Daruk</small>
+        </div>
+        <div class="inv-card">
+          <img src="images/Mipha_Orb.png" alt="Orbe Mipha" />
+          <span class="inv-count" id="cnt-miphaOrb">0</span>
+          <small>Mipha</small>
+        </div>
+        <div class="inv-card">
+          <img src="images/Revali_Orb.png" alt="Orbe Revali" />
+          <span class="inv-count" id="cnt-revaliOrb">0</span>
+          <small>Revali</small>
+        </div>
+        <div class="inv-card">
+          <img src="images/Urbosa_Orb.png" alt="Orbe Urbosa" />
+          <span class="inv-count" id="cnt-urbosaOrb">0</span>
+          <small>Urbosa</small>
+        </div>
+        <div class="inv-card highlight">
+          <img src="images/Spirit_Orb.png" alt="Spirit Orb" />
+          <span class="inv-count" id="cnt-spiritOrb">0</span>
+          <small>Spirit Orbs</small>
+        </div>
+        <div class="inv-card">
+          <img src="images/Heart_Container.png" alt="Cœur / Endurance" />
+          <span class="inv-count" id="cnt-hearts">0</span>
+          <small>Cœurs/End.</small>
+        </div>
+        <div class="inv-card">
+          <img src="images/Ruby.png" alt="Gemmes" />
+          <span class="inv-count" id="cnt-gems">0</span>
+          <small>Gemmes</small>
+        </div>
+        <div class="inv-card">
+          <img src="images/Master_Sword.png" alt="Artefacts" />
+          <span class="inv-count" id="cnt-artifacts">0</span>
+          <small>Artefacts</small>
+        </div>
+      </div>
+
+      <div class="exchange-list">
+        <button class="btn-exchange" id="ex-spirit" disabled>
+          <span>1 Emblème de chaque → <strong>1 Spirit Orb</strong></span>
+          <img src="images/Spirit_Orb.png" alt="Spirit Orb" />
+        </button>
+        <button class="btn-exchange" id="ex-heart" disabled>
+          <span>4 Spirit Orbs → <strong>1 Cœur / Endurance</strong></span>
+          <img src="images/Heart_Container.png" alt="Cœur" />
+        </button>
+        <button class="btn-exchange" id="ex-gem" disabled>
+          <span>7 Cœurs/Endurance → <strong>1 Gemme Élémentaire</strong></span>
+          <img src="images/Emerald.png" alt="Gemme" />
+        </button>
+        <button class="btn-exchange" id="ex-artifact" disabled>
+          <span>4 Gemmes → <strong>1 Artefact Légendaire</strong></span>
+          <img src="images/Master_Sword.png" alt="Artefact" />
+        </button>
+        <button class="btn-exchange" id="ex-triforce" disabled>
+          <span>3 Artefacts → <strong>1 Fragment de Triforce</strong></span>
+          <img src="images/Triforce_Power.png" alt="Triforce" />
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Connexion Firebase -->
+  <div id="auth-modal" class="modal hidden">
+    <div class="modal-content panel">
+      <h2 class="botw-title section-title">Tablette Sheikah — Compte</h2>
+      <p id="auth-status-text">Connecte-toi pour synchroniser PC et Android via Firebase.</p>
+      <input type="email" id="email-input" placeholder="Email" class="input-field" />
+      <input type="password" id="password-input" placeholder="Mot de passe" class="input-field" />
+      <div class="modal-buttons">
+        <button id="login-submit" class="btn-sheikah">Connexion</button>
+        <button id="signup-submit" class="btn-sheikah secondary">Créer un compte</button>
+        <button id="logout-btn" class="btn-sheikah danger hidden">Déconnexion</button>
+        <button id="close-modal" class="btn-sheikah ghost">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK (v10 compat pour simplicité d'intégration sans bundler) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
